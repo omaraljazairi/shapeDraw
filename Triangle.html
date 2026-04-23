@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sierpinski Triangle</title>
+    <style>
+      body {
+        background: #111;
+        text-align: center;
+      }
+      canvas {
+        background: white;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 style="color: white">Sierpinski Triangle</h2>
+    <canvas id="canvas" width="600" height="500"></canvas>
+
+    <script>
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+
+      function drawTriangle(x, y, size) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + size, y);
+        ctx.lineTo(x + size / 2, y - size);
+        ctx.closePath();
+
+        ctx.fillStyle = "green";
+        ctx.fill();
+      }
+
+      // recursion
+      function sierpinski(x, y, size, level) {
+        if (level === 0) {
+          drawTriangle(x, y, size);
+          return;
+        }
+
+        let newSize = size / 2;
+
+        sierpinski(x + newSize / 2, y - newSize, newSize, level - 1);
+
+        sierpinski(x, y, newSize, level - 1);
+
+        sierpinski(x + newSize, y, newSize, level - 1);
+      }
+
+      let level = 2;
+
+      sierpinski(50, 450, 500, level);
+    </script>
+  </body>
+</html>

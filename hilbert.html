@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hilbert Curve</title>
+    <style>
+      body {
+        text-align: center;
+        background: #111;
+      }
+      canvas {
+        background: white;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 style="color: white">Hilbert Curve</h2>
+    <canvas id="canvas" width="500" height="500"></canvas>
+
+    <script>
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+
+      let size = 10;
+
+      let x = 0;
+      let y = 0;
+
+      ctx.translate(50, 450);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+
+      function drawLine(dx, dy) {
+        x += dx * size;
+        y += dy * size;
+        ctx.lineTo(x, y);
+      }
+
+      // Hilbert recursion
+      function hilbert(level, angle) {
+        if (level === 0) return;
+
+        rotate(angle);
+        hilbert(level - 1, -angle);
+
+        drawLine(1, 0);
+
+        rotate(-angle);
+        hilbert(level - 1, angle);
+
+        drawLine(0, -1);
+
+        hilbert(level - 1, angle);
+
+        rotate(-angle);
+        drawLine(-1, 0);
+
+        hilbert(level - 1, -angle);
+        rotate(angle);
+      }
+
+      let direction = 0;
+
+      function rotate(angle) {
+        direction = (direction + angle + 4) % 4;
+      }
+
+      function drawLine(dx, dy) {
+        let dirs = [
+          [1, 0], // right
+          [0, -1], // up
+          [-1, 0], // left
+          [0, 1], // down
+        ];
+
+        let dir = dirs[direction];
+        x += dir[0] * size;
+        y += dir[1] * size;
+
+        ctx.lineTo(x, y);
+      }
+
+      let level = 5;
+
+      hilbert(level, 1);
+
+      ctx.strokeStyle = "black";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    </script>
+  </body>
+</html>
